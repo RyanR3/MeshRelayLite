@@ -1,0 +1,32 @@
+MeshRelay Lite - Third-party software notices
+=============================================
+
+MeshRelay Lite (plugin version 1.2) contains no third-party libraries. Its
+resolved release runtime classpath (Gradle civReleaseRuntimeClasspath) is
+empty, and the published APK contains only the plugin's own classes and
+resources.
+
+
+1. TAK Software and the TAK SDK plugin template
+-----------------------------------------------
+
+MeshRelay Lite is an ATAK plugin. It runs inside ATAK and uses ATAK's own
+libraries at run time; those are part of the TAK Software, licensed by its
+owners under the TAK Software License Agreement, and are not included in the
+plugin.
+
+The plugin was started from the plugin template that ships with the TAK SDK.
+The parts derived from that template remain under the TAK Software License
+Agreement; R3 Systems' licence (LICENSE) covers only its changes to them.
+NOTICE.md lists those parts.
+
+
+2. Build tools
+--------------
+
+Gradle Wrapper (gradlew, gradlew.bat, gradle/wrapper/gradle-wrapper.jar)
+  Licence:   Apache License, Version 2.0
+             (https://www.apache.org/licenses/LICENSE-2.0)
+  Copyright: Copyright the original author or authors (Gradle)
+  Source:    https://github.com/gradle/gradle
+  Used to build the plugin; not part of the plugin APK.
