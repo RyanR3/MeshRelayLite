@@ -26,6 +26,10 @@ The plugin's build uses the Gradle Wrapper (`gradlew`, `gradlew.bat`, `gradle/wr
 
 MeshRelay Lite contains no third-party libraries. See [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
 
+## The MeshRelay app inside the plugin
+
+From version 1.3 the plugin carries a copy of the MeshRelay app (`app/src/main/assets/meshrelay-app.apk`), exactly as R3 Systems publishes it, so it can install or update the app. That copy is a separate application, licensed under its own licence (<https://github.com/RyanR3/MeshRelay>). The third-party components inside it, and their licences, are listed in the app's own THIRD_PARTY_LICENSES.txt and in its About screen. The plugin never loads or runs the copy; it only hands it to Android's installer.
+
 ## Trademarks
 
 ATAK and TAK are trademarks of the TAK Product Center. MeshRelay is not affiliated with or endorsed by the TAK Product Center or any radio manufacturer.

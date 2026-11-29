@@ -47,9 +47,9 @@ agree, do not install or use the Plugin.
 
 4. THIRD-PARTY COMPONENTS
 
-   The Plugin contains no third-party libraries. THIRD_PARTY_LICENSES.txt
-   lists the third-party material used to build it. Nothing in this licence
-   limits your rights under those terms.
+   The Plugin contains no third-party libraries of its own.
+   THIRD_PARTY_LICENSES.txt lists the third-party material used to build it.
+   Nothing in this licence limits your rights under those terms.
 
 5. THE TAK SOFTWARE
 
@@ -65,13 +65,16 @@ agree, do not install or use the Plugin.
 
    The Plugin has no network connection of its own. It controls the
    MeshRelay app on the same device, which is licensed separately under its
-   own licence (https://github.com/RyanR3/MeshRelay). That app connects to
-   MeshRelay servers and other services chosen by you or your organisation.
-   Those services are provided by whoever runs them, not by us. We do not
-   operate, monitor or control them, and are not responsible for their
-   availability, security, data handling or content. Accounts, recordings,
-   transcripts and other data on a server are the responsibility of that
-   server's operator.
+   own licence (https://github.com/RyanR3/MeshRelay). The Plugin carries a
+   copy of that app so that it can install or update it with your
+   confirmation; that copy, and the third-party components inside it, are
+   covered by the app's licence and notices, not by this licence. That app
+   connects to MeshRelay servers and other services chosen by you or your
+   organisation. Those services are provided by whoever runs them, not by
+   us. We do not operate, monitor or control them, and are not responsible
+   for their availability, security, data handling or content. Accounts,
+   recordings, transcripts and other data on a server are the responsibility
+   of that server's operator.
 
 7. NO WARRANTY
 
