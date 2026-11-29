@@ -13,7 +13,7 @@ Use one plugin or the other, not both: see [Known limits](#known-limits).
 
 ## Download
 
-**Latest release: [1.3](https://github.com/RyanR3/MeshRelay/releases/latest)**, published together with the MeshRelay app on the [MeshRelay Releases](https://github.com/RyanR3/MeshRelay/releases) page. There is one APK per ATAK version. Install the one that matches the ATAK on the phone:
+**Latest release: [1.3](https://github.com/RyanR3/MeshRelayLite/releases/latest)**, on the [Releases](https://github.com/RyanR3/MeshRelayLite/releases) page. The same files are on the [MeshRelay app's release](https://github.com/RyanR3/MeshRelay/releases/latest), next to the app version they carry. There is one APK per ATAK version. Install the one that matches the ATAK on the phone:
 
 | Plugin APK | ATAK version |
 |---|---|
@@ -21,7 +21,7 @@ Use one plugin or the other, not both: see [Known limits](#known-limits).
 | `ATAK-Plugin-MeshRelayLite-1.3--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
 | `ATAK-Plugin-MeshRelayLite-1.3--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-All three are signed release builds from the tak.gov third-party plugin pipeline. From 1.3 on, MeshRelay Lite is released there, next to the app version it carries (1.3 carries MeshRelay V4.0.5). Version 1.2 and older stay on this repository's [Releases](https://github.com/RyanR3/MeshRelayLite/releases) page.
+All three are signed release builds from the tak.gov third-party plugin pipeline. MeshRelay Lite 1.3 carries MeshRelay V4.0.5.
 
 ## Requirements
 
