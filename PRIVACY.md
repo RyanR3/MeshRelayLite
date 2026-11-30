@@ -1,6 +1,6 @@
 # MeshRelay Lite privacy note
 
-This note describes what MeshRelay Lite (plugin version 1.5), an ATAK plugin, does with your data. It is published by R3 Systems, the maker of the plugin.
+This note describes what MeshRelay Lite (plugin version 1.6), an ATAK plugin, does with your data. It is published by R3 Systems, the maker of the plugin.
 
 ## In short
 
@@ -15,8 +15,18 @@ This note describes what MeshRelay Lite (plugin version 1.5), an ATAK plugin, do
 - It sends the app your commands: push-to-talk pressed and released, channel and dual-watch choices, Full Duplex, volume, and play or stop on a radio-channel marker.
 - It receives from the app what it shows you: connection state, the channel list, who is talking, your callsign and the selected channel. With MeshRelay app V4.0.5 or later it also receives the public identity key of the server the app is signed in to, only to offer play on that server's radio-channel markers; it does not save or show it.
 - If the ATAK on the phone needs your approval in the MeshRelay app (development and agency builds of ATAK do; the official ATAK does not), MeshRelay app V4.0.5 or later tells MeshRelay Lite only that it is waiting for your answer, or that you said no, so the pane can tell you. Until you allow that ATAK, it receives nothing else from the app.
+- With MeshRelay app V4.2.0 or later it also sends and receives what Find channels and the shared-channel and area markers need; see "Shared channels and map markers (1.6)" below.
 - Your sign-in, channel keys and settings stay in the MeshRelay app. MeshRelay Lite does not store them.
 - Pressing PTT in MeshRelay Lite makes the MeshRelay app transmit your voice, exactly as if you pressed PTT in the app.
+
+## Shared channels and map markers (1.6)
+
+- Find channels: the search text you type (sent as you type, after a short pause) and the area you pick are passed to the MeshRelay app, which asks the server it is signed in to. Opening Find channels runs a search straight away, for every channel or for the area you picked. MeshRelay Lite does not contact the server itself. The app sends back, for each channel found, its name, number, area, kind, whether you can talk on it and whether you already keep it. Add and Remove are passed to the app the same way, which makes the change on the server.
+- Shared-channel and area markers come to ATAK from the TAK server ATAK is connected to, like any other map item. MeshRelay Lite reads the MeshRelay details on those markers (channel or area, channel number and name, and the key of the MeshRelay server the marker belongs to).
+- MeshRelay Lite shows its buttons only on markers that carry a MeshRelay server key, and acts only on a marker whose key matches the server the MeshRelay app is signed in to; a press on any other marker is refused. When you open the menu of a shared-channel marker from that server, it asks the app to look the channel up on that server (number, name, area, whether you can talk, whether you keep it, and its position, used only to warn you when the marker is not where the server says), so that a press a moment later can be answered at once. Nothing else happens until you press a button.
+- Listen, Stop and Make my channel are passed to the app, which does them. Listening from a marker is temporary: it ends when you press Stop, and the app also ends it on its own shortly after MeshRelay Lite stops renewing it (for example when ATAK closes). Make my channel asks the app to make that channel your selected channel.
+- An area marker's button opens Find channels filtered to that area, which searches it as above.
+- MeshRelay Lite keeps the results and lookups only in memory while ATAK runs, and does not save the search text. Which shared channels you keep is stored by the MeshRelay app and the server, not by MeshRelay Lite.
 
 ## Installing and updating the MeshRelay app
 

@@ -13,21 +13,22 @@ Use one plugin or the other, not both: see [Known limits](#known-limits).
 
 ## Download
 
-**Latest release: [1.5](https://github.com/RyanR3/MeshRelayLite/releases/latest)**, on the [Releases](https://github.com/RyanR3/MeshRelayLite/releases) page. There is one APK per ATAK version. Install the one that matches the ATAK on the phone:
+**Latest release: [1.6](https://github.com/RyanR3/MeshRelayLite/releases/latest)**, on the [Releases](https://github.com/RyanR3/MeshRelayLite/releases) page. There is one APK per ATAK version. Install the one that matches the ATAK on the phone:
 
 | Plugin APK | ATAK version |
 |---|---|
-| `ATAK-Plugin-MeshRelayLite-1.5--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
-| `ATAK-Plugin-MeshRelayLite-1.5--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
-| `ATAK-Plugin-MeshRelayLite-1.5--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
+| `ATAK-Plugin-MeshRelayLite-1.6--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
+| `ATAK-Plugin-MeshRelayLite-1.6--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
+| `ATAK-Plugin-MeshRelayLite-1.6--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-All three are signed release builds from the tak.gov third-party plugin pipeline. MeshRelay Lite 1.5 carries MeshRelay V4.1.0 and can fetch a newer MeshRelay app from its GitHub release.
+All three are signed release builds from the tak.gov third-party plugin pipeline. MeshRelay Lite 1.6 carries MeshRelay V4.2.0 and can fetch a newer MeshRelay app from its GitHub release.
 
 ## Requirements
 
 - **Official ATAK-CIV 5.6, 5.7 or 5.8**, from the Google Play Store or tak.gov. The plugin is tak.gov-signed, so it loads only on official ATAK builds. It will not load on a developer (SDK) build of ATAK.
 - The **[MeshRelay app](https://github.com/RyanR3/MeshRelay) V4.0.3 or later** on the same phone, signed in to a server. Older Lite versions do not link with MeshRelay V3.16.4 or later. From version 1.3, MeshRelay Lite carries the app and can install or update it for you (Android 8.0 or later).
 - Radio-channel markers need a MeshRelay server that publishes them.
+- Find channels (1.6) needs MeshRelay app V4.2.0 or later (carried by MeshRelay Lite 1.6) and a MeshRelay server v4.12.0 or later with shared channels. Shared-channel and area markers need server v4.13.0 or later, published to the TAK server ATAK is connected to.
 
 ## Install
 
@@ -54,6 +55,8 @@ All three are signed release builds from the tak.gov third-party plugin pipeline
 - Status at a glance: connected, who is talking, your callsign, the selected channel.
 - Volume control.
 - Radio channels on the map: a radio (LMR) channel bridged by the MeshRelay server can appear in ATAK as a map marker. Tap it and press play in the radial menu to listen in the background; press stop to end. The marker shows "(listening)" and a blue ring pulses around it while audio is coming through. Listen-only: the microphone is never opened for it.
+- Find channels (1.6): search the server's shared channels from ATAK, by name or by area, and add or remove them, without opening the MeshRelay app. Results show the channel number, area and whether it is listen only.
+- Shared-channel and area markers (1.6): a shared channel on the map gets **Listen** / **Stop** and **Make my channel** in its radial menu; an area marker gets a button that opens Find channels for that area. The buttons act only on markers from the server the MeshRelay app is signed in to. Listening from a marker is temporary.
 - Secure link: MeshRelay Lite checks that the MeshRelay app on the phone is signed by R3 Systems before it sends it anything.
 - Install and update the MeshRelay app from ATAK (1.3): MeshRelay Lite carries a copy of the app, offers Install when it is missing and Update when the installed app is older than its copy, and posts one ATAK notification per new version. It never installs an older or the same version.
 - App updates from GitHub (1.4): MeshRelay Lite can check the MeshRelay app's public GitHub release for a newer version and offer **Update MeshRelay** in the pane. Nothing is downloaded until you tap it, and the download is installed only if it is the MeshRelay app signed by R3 Systems. The check is a switch in the pane's **Settings**, on by default.
@@ -65,6 +68,15 @@ All three are signed release builds from the tak.gov third-party plugin pipeline
 - **Run only one PTT key handler.** Set up hardware PTT buttons in the MeshRelay app only; do not also assign them in the MeshRelay ATAK Plugin.
 - Emergencies are raised and shown in the MeshRelay app, not in MeshRelay Lite.
 - MeshRelay is not a replacement for calling 911 or for your agency's primary radio system.
+
+## What's new in 1.6
+
+- **Find channels**: a new button in the pane searches the shared channels of the server the MeshRelay app is signed in to, with an area filter and "Load more". **Add** keeps a channel in your channel list, **Remove** drops it. The search goes through the MeshRelay app; MeshRelay Lite still has no server connection of its own.
+- **Shared-channel markers**: **Listen** and **Stop** in the radial menu play a shared channel in the background without changing your selected channel; **Make my channel** selects it in the MeshRelay app. The marker shows "(listening)" and the audio ring while it plays. Listening from a marker is temporary: it ends when you press Stop or when MeshRelay Lite stops.
+- **Area markers**: one button opens Find channels filtered to that area.
+- Buttons appear only on markers that carry a MeshRelay server key, and a press is refused unless the marker belongs to the server the app is signed in to. MeshRelay Lite warns when a marker is more than 1 km from where the server says the channel is.
+- Carries MeshRelay app V4.2.0, which Find channels and the marker buttons need. With an older app, Find channels and the marker buttons ask you to update it.
+- Needs a MeshRelay server v4.12.0 or later for shared channels, and v4.13.0 or later for shared-channel and area markers.
 
 ## What's new in 1.5
 
@@ -103,7 +115,7 @@ MeshRelay Lite is closed source. It is free to use, and you may redistribute unm
 
 ## Privacy
 
-MeshRelay Lite asks for no permissions of its own and has no analytics, advertising or crash reporting. Its only network use is the optional check of GitHub for a newer MeshRelay app (1.4), which can be switched off in Settings. From version 1.3 it carries a copy of the MeshRelay app and can install or update it when you tap Install or Update, using ATAK's permission to install apps; Android asks you to confirm every install. See [PRIVACY.md](PRIVACY.md).
+MeshRelay Lite asks for no permissions of its own and has no analytics, advertising or crash reporting. Its only network use is the optional check of GitHub for a newer MeshRelay app (1.4), which can be switched off in Settings. Find channels and the shared-channel and area marker buttons (1.6) go through the MeshRelay app; MeshRelay Lite does not contact the server itself. From version 1.3 it carries a copy of the MeshRelay app and can install or update it when you tap Install or Update, using ATAK's permission to install apps; Android asks you to confirm every install. See [PRIVACY.md](PRIVACY.md).
 
 ## Third-party software
 
