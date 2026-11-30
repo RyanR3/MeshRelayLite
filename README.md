@@ -13,15 +13,15 @@ Use one plugin or the other, not both: see [Known limits](#known-limits).
 
 ## Download
 
-**Latest release: [1.3](https://github.com/RyanR3/MeshRelayLite/releases/latest)**, on the [Releases](https://github.com/RyanR3/MeshRelayLite/releases) page. The same files are on the [MeshRelay app's release](https://github.com/RyanR3/MeshRelay/releases/latest), next to the app version they carry. There is one APK per ATAK version. Install the one that matches the ATAK on the phone:
+**Latest release: [1.4](https://github.com/RyanR3/MeshRelayLite/releases/latest)**, on the [Releases](https://github.com/RyanR3/MeshRelayLite/releases) page. There is one APK per ATAK version. Install the one that matches the ATAK on the phone:
 
 | Plugin APK | ATAK version |
 |---|---|
-| `ATAK-Plugin-MeshRelayLite-1.3--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
-| `ATAK-Plugin-MeshRelayLite-1.3--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
-| `ATAK-Plugin-MeshRelayLite-1.3--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
+| `ATAK-Plugin-MeshRelayLite-1.4--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
+| `ATAK-Plugin-MeshRelayLite-1.4--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
+| `ATAK-Plugin-MeshRelayLite-1.4--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-All three are signed release builds from the tak.gov third-party plugin pipeline. MeshRelay Lite 1.3 carries MeshRelay V4.0.5.
+All three are signed release builds from the tak.gov third-party plugin pipeline. MeshRelay Lite 1.4 carries MeshRelay V4.0.5 and can fetch a newer MeshRelay app from its GitHub release.
 
 ## Requirements
 
@@ -31,10 +31,10 @@ All three are signed release builds from the tak.gov third-party plugin pipeline
 
 ## Install
 
-1. Install and sign in to the MeshRelay app first. (With MeshRelay Lite 1.3 you can instead install the app from MeshRelay Lite's pane: see step 4.)
+1. Install and sign in to the MeshRelay app first. (With MeshRelay Lite 1.3 or later you can instead install the app from MeshRelay Lite's pane: see step 4.)
 2. Download the APK for your ATAK version (see the table above) on the phone and open it to install it. If Android asks, allow your browser or file manager to install unknown apps. Your MDM can also deploy it.
 3. In ATAK, open **Plugins** and load **MeshRelay Lite** if it is not loaded automatically. The MeshRelay Lite button appears on the ATAK toolbar.
-4. Open MeshRelay Lite from the toolbar. It connects to the MeshRelay app on its own; settings and encryption stay in the app. In 1.3, if the app is missing, the pane explains this and shows **Install MeshRelay**; Android asks you to confirm, and the first time it may ask you to allow ATAK to install apps. Then open MeshRelay once to sign in.
+4. Open MeshRelay Lite from the toolbar. It connects to the MeshRelay app on its own; settings and encryption stay in the app. From 1.3, if the app is missing, the pane explains this and shows **Install MeshRelay**; Android asks you to confirm, and the first time it may ask you to allow ATAK to install apps. Then open MeshRelay once to sign in.
 
 **Updating:** install the new APK over the old one. Each ATAK version's build has its own version code, so an MDM such as Samsung Knox accepts it as an update.
 
@@ -56,14 +56,23 @@ All three are signed release builds from the tak.gov third-party plugin pipeline
 - Radio channels on the map: a radio (LMR) channel bridged by the MeshRelay server can appear in ATAK as a map marker. Tap it and press play in the radial menu to listen in the background; press stop to end. The marker shows "(listening)" and a blue ring pulses around it while audio is coming through. Listen-only: the microphone is never opened for it.
 - Secure link: MeshRelay Lite checks that the MeshRelay app on the phone is signed by R3 Systems before it sends it anything.
 - Install and update the MeshRelay app from ATAK (1.3): MeshRelay Lite carries a copy of the app, offers Install when it is missing and Update when the installed app is older than its copy, and posts one ATAK notification per new version. It never installs an older or the same version.
+- App updates from GitHub (1.4): MeshRelay Lite can check the MeshRelay app's public GitHub release for a newer version and offer **Update MeshRelay** in the pane. Nothing is downloaded until you tap it, and the download is installed only if it is the MeshRelay app signed by R3 Systems. The check is a switch in the pane's **Settings**, on by default.
 
 ## Known limits
 
-- **With MeshRelay app V4.0.4 or older, radio-channel markers are not checked against the server you are signed in to.** Those app versions do not tell MeshRelay Lite which server they are signed in to, so a play button can show on a radio-channel marker that came from a different MeshRelay server. Update the app to V4.0.5 or later (MeshRelay Lite 1.3 can do it from its pane): play then shows only on markers from the server the app is signed in to.
+- **With MeshRelay app V4.0.4 or older, radio-channel markers are not checked against the server you are signed in to.** Those app versions do not tell MeshRelay Lite which server they are signed in to, so a play button can show on a radio-channel marker that came from a different MeshRelay server. Update the app to V4.0.5 or later (MeshRelay Lite 1.3 or later can do it from its pane): play then shows only on markers from the server the app is signed in to.
 - **With both MeshRelay plugins loaded, a radio-channel marker shows two play buttons**, one from each plugin. Load only one of the two plugins.
 - **Run only one PTT key handler.** Set up hardware PTT buttons in the MeshRelay app only; do not also assign them in the MeshRelay ATAK Plugin.
 - Emergencies are raised and shown in the MeshRelay app, not in MeshRelay Lite.
 - MeshRelay is not a replacement for calling 911 or for your agency's primary radio system.
+
+## What's new in 1.4
+
+- MeshRelay Lite can update the MeshRelay app from the app's public GitHub release, so a new app version no longer has to wait for a new plugin version. When a newer app is published, the pane shows **Update MeshRelay to V...** with the download size.
+- Nothing is downloaded until you tap the button. The file comes over HTTPS from GitHub's servers only, and is installed only if it matches the size and checksum GitHub publishes, is the MeshRelay app signed by R3 Systems, and is newer than the installed app. Android still asks you to confirm.
+- New **Settings** button in the pane, with the switch **Check GitHub for app updates** (on by default), a **Check for updates** button and the result of the last check. While the switch is on, the phone contacts GitHub when the pane opens, at most once a day. With the switch off, MeshRelay Lite makes no network connection at all.
+- A phone with no MeshRelay app still installs it from the copy MeshRelay Lite carries (V4.0.5), with no network needed.
+- Managed fleets that push the app through an MDM can turn the switch off.
 
 ## What's new in 1.3
 
@@ -87,7 +96,7 @@ MeshRelay Lite is closed source. It is free to use, and you may redistribute unm
 
 ## Privacy
 
-MeshRelay Lite has no network access and no permissions of its own, and no analytics, advertising or crash reporting. From version 1.3 it carries a copy of the MeshRelay app and can install or update it when you tap Install or Update, using ATAK's permission to install apps; Android asks you to confirm every install. See [PRIVACY.md](PRIVACY.md).
+MeshRelay Lite asks for no permissions of its own and has no analytics, advertising or crash reporting. Its only network use is the optional check of GitHub for a newer MeshRelay app (1.4), which can be switched off in Settings. From version 1.3 it carries a copy of the MeshRelay app and can install or update it when you tap Install or Update, using ATAK's permission to install apps; Android asks you to confirm every install. See [PRIVACY.md](PRIVACY.md).
 
 ## Third-party software
 

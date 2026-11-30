@@ -1,7 +1,7 @@
 MeshRelay Lite - Third-party software notices
 =============================================
 
-MeshRelay Lite (plugin version 1.3) contains no third-party libraries. Its
+MeshRelay Lite (plugin version 1.4) contains no third-party libraries. Its
 resolved release runtime classpath (Gradle civReleaseRuntimeClasspath) is
 empty, and the published APK contains only the plugin's own classes and
 resources, plus a copy of the MeshRelay app (section 3).
