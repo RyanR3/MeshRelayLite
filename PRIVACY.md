@@ -1,6 +1,6 @@
 # MeshRelay Lite privacy note
 
-This note describes what MeshRelay Lite (plugin version 1.4), an ATAK plugin, does with your data. It is published by R3 Systems, the maker of the plugin.
+This note describes what MeshRelay Lite (plugin version 1.5), an ATAK plugin, does with your data. It is published by R3 Systems, the maker of the plugin.
 
 ## In short
 
@@ -30,7 +30,7 @@ This note describes what MeshRelay Lite (plugin version 1.4), an ATAK plugin, do
 
 - MeshRelay Lite's Settings has a switch, "Check GitHub for app updates". It is on by default and kept in ATAK's settings on the phone.
 - While it is on, opening the MeshRelay Lite pane makes the phone send one request over HTTPS to GitHub (`api.github.com`) for the latest public release of the MeshRelay app, at most once a day. "Check for updates" in Settings asks again on demand.
-- The request carries a generic "MeshRelayLite/1.4" identifier and no account, token, device identifier, location or other information about you. GitHub, like any website, sees the phone's network address; see [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- The request carries a generic "MeshRelayLite" identifier with the plugin's version number and no account, token, device identifier, location or other information about you. GitHub, like any website, sees the phone's network address; see [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - MeshRelay Lite stores on the phone only when it last checked and what it found.
 - If a newer MeshRelay app is available, the pane offers "Update MeshRelay". Nothing is downloaded until you tap it. The file then comes over HTTPS from GitHub's servers only, is written briefly to ATAK's temporary storage, and is deleted afterwards.
 - The downloaded file is installed only if it is the MeshRelay app signed by R3 Systems, is newer than the installed app, and matches the size and checksum GitHub publishes for it. Android asks you to confirm the install.

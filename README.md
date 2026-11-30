@@ -13,15 +13,15 @@ Use one plugin or the other, not both: see [Known limits](#known-limits).
 
 ## Download
 
-**Latest release: [1.4](https://github.com/RyanR3/MeshRelayLite/releases/latest)**, on the [Releases](https://github.com/RyanR3/MeshRelayLite/releases) page. There is one APK per ATAK version. Install the one that matches the ATAK on the phone:
+**Latest release: [1.5](https://github.com/RyanR3/MeshRelayLite/releases/latest)**, on the [Releases](https://github.com/RyanR3/MeshRelayLite/releases) page. There is one APK per ATAK version. Install the one that matches the ATAK on the phone:
 
 | Plugin APK | ATAK version |
 |---|---|
-| `ATAK-Plugin-MeshRelayLite-1.4--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
-| `ATAK-Plugin-MeshRelayLite-1.4--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
-| `ATAK-Plugin-MeshRelayLite-1.4--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
+| `ATAK-Plugin-MeshRelayLite-1.5--5.6.0-civ-release.apk` | ATAK-CIV **5.6.x** |
+| `ATAK-Plugin-MeshRelayLite-1.5--5.7.0-civ-release.apk` | ATAK-CIV **5.7.x** |
+| `ATAK-Plugin-MeshRelayLite-1.5--5.8.0-civ-release.apk` | ATAK-CIV **5.8.x** |
 
-All three are signed release builds from the tak.gov third-party plugin pipeline. MeshRelay Lite 1.4 carries MeshRelay V4.0.5 and can fetch a newer MeshRelay app from its GitHub release.
+All three are signed release builds from the tak.gov third-party plugin pipeline. MeshRelay Lite 1.5 carries MeshRelay V4.1.0 and can fetch a newer MeshRelay app from its GitHub release.
 
 ## Requirements
 
@@ -65,6 +65,13 @@ All three are signed release builds from the tak.gov third-party plugin pipeline
 - **Run only one PTT key handler.** Set up hardware PTT buttons in the MeshRelay app only; do not also assign them in the MeshRelay ATAK Plugin.
 - Emergencies are raised and shown in the MeshRelay app, not in MeshRelay Lite.
 - MeshRelay is not a replacement for calling 911 or for your agency's primary radio system.
+
+## What's new in 1.5
+
+- The floating PTT button no longer cuts your transmission off when your finger moves. Once you are holding it, movement is ignored: the button stays where it is and you stay keyed until you lift your finger. To move the button, drag it straight away as you touch it.
+- With MeshRelay app V4.1.0 or later, Full Duplex, Dual Watch and channel changes work from the pane while the MeshRelay app's screen is closed.
+- Carries MeshRelay app V4.1.0, so a phone with no app gets the current version straight from the plugin.
+- The check for app updates uses TLS 1.2 or newer only.
 
 ## What's new in 1.4
 
