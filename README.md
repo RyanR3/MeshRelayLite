@@ -6,7 +6,7 @@ It is part of the MeshRelay family:
 
 - **[MeshRelay app](https://github.com/RyanR3/MeshRelay)**: the Android push-to-talk app. MeshRelay Lite needs it.
 - **[MeshRelay Server](https://github.com/RyanR3/MeshRelayServer)**: the server that links phones, dispatch consoles and radio bridges (open source, AGPL-3.0).
-- **MeshRelay ATAK Plugin**: the full plugin, a complete MeshRelay client inside ATAK with its own sign-in.
+- **[MeshRelay ATAK Plugin](https://github.com/RyanR3/MeshRelayTAK)**: the full plugin, a complete MeshRelay client inside ATAK with its own sign-in.
 - **MeshRelay Lite** (this repository): a small plugin that remote-controls the MeshRelay app from ATAK.
 
 Use one plugin or the other, not both: see [Known limits](#known-limits).
